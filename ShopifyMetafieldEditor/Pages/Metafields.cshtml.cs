@@ -1,5 +1,4 @@
 ﻿using System.Collections.Generic;
-using System.Runtime.InteropServices.WindowsRuntime;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -24,10 +23,10 @@ namespace ShopifyMetaFieldEditor.Pages
             var metafieldService = _shopifyFactory.CreateMetaFieldService();
             var product = await productService.GetAsync(productId,"title,id");
             Product = product;
-            MetaFields =  await metafieldService.ListAsync(productId, "products", new MetaFieldFilter()
+            MetaFields =  (await metafieldService.ListAsync(productId, "products", new MetaFieldFilter()
             {
                 Namespace = "rls"
-            });
+            })).Items;
             if (CreateModel == null)
             {
                 CreateModel = new MetaFieldModel
@@ -67,7 +66,7 @@ namespace ShopifyMetaFieldEditor.Pages
                     Key = CreateModel.Key,
                     Namespace = CreateModel.Namespace,
                     Value = CreateModel.Value,
-                    ValueType = "string",
+                    Type = "string",
                 }, productId, "products");
                 return RedirectToPage("Metafields", new {productId});
             }
