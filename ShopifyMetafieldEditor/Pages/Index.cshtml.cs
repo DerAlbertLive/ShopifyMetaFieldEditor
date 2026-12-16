@@ -23,7 +23,7 @@ namespace ShopifyMetaFieldEditor.Pages
             var service = _shopifyFactory.CreateProductService();
 
             var products = await service.ListAsync();
-            Products = products;
+            Products = products.Items;
         }
 
         public IEnumerable<Product> Products { get; set; }
